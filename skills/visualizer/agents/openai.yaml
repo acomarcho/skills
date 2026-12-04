@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visualizer"
+  short_description: "Visual-first pages for deciding, learning or brainstorming"
+  default_prompt: "Use $visualizer to turn this into a visual-first page where visuals carry the ideas and text is only detail."
