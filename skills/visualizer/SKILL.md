@@ -18,16 +18,18 @@ Decide who reads it and what they should leave with: a decision, an understandin
 ## 3. Visuals carry the ideas
 - Draw the real shape of each idea, with real data or real examples. No fixed menu of chart types.
 - Show any change as before and after.
-- Explain every colour and symbol in a legend.
+- Explain every colour and symbol in a legend placed above the visual.
+- Show data as it really is (real JSON, real rows), formatted and colour-coded.
+- UI mocks reuse the app's existing components, never new design elements.
 
 ## 4. Text is only detail
 - Max 2 lines per text block. Every sentence adds a fact, number or example.
-- Labels and captions are plain full sentences, not shorthand.
+- Labels and captions are plain full sentences, not shorthand. Say things fully ("labels it as X", not "labels it").
 - No walls of text, including hidden ones (collapsed sections do not fix a wall).
 - No em dashes. No jargon without a definition.
 
 ## 5. Honest sources
-- Link measured facts to their source.
+- Link measured facts to their source. Links must open for the real reader (share evidence pages alongside, relative links).
 - Label guesses, ideas and hand-drawn examples as such, apart from facts.
 
 ## 6. Editing
