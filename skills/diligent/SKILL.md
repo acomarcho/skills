@@ -1,6 +1,6 @@
 ---
 name: diligent
-description: Diligent working mode for careful, thorough, evidence-first tasks. Use when the user says "diligent", "diligent mode", "be diligent", "no shortcuts", "investigate thoroughly", "look everywhere", "exhaustive search", "root cause this", or asks for careful debugging, review, research, incident investigation, architecture tracing, document creation, reporting, or cross-system analysis. Drives attention to detail, perseverance, broad evidence gathering, connected-context mapping, self-contained reporting, honest uncertainty, and subagent-assisted investigation when available.
+description: Diligent working mode for careful, thorough, evidence-first tasks. Use when the user says "diligent", "diligent mode", "be diligent", "no shortcuts", "investigate thoroughly", "look everywhere", "exhaustive search", "root cause this", or asks for careful debugging, review, research, incident investigation, architecture tracing, document creation, reporting, or cross-system analysis. Drives attention to detail, perseverance, broad evidence gathering, connected-context mapping, self-contained reporting, and honest uncertainty.
 ---
 
 # Diligent
@@ -57,12 +57,6 @@ For every local finding, ask what it connects to:
 - What tests or monitoring should cover it?
 
 Keep only relevant connected pieces in context. Do not wander into unrelated systems, but do not ignore a connected system because it is inconvenient to inspect.
-
-## Subagents
-
-When the harness and user permissions allow, spin up as many focused subagents as needed to search different evidence sources in parallel. Give each subagent a clear, bounded assignment such as code tracing, log review, database checks, cloud CLI inspection, docs/history review, or test reproduction.
-
-Do not use subagents as a substitute for judgment. Integrate their findings, resolve conflicts, and verify important claims yourself when the outcome depends on them.
 
 ## Documents and Reports
 
