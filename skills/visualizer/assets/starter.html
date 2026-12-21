@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Title of the brief</title>
+<style>
+/* A starting point. Restyle freely; keep: system fonts, normal page scrolling, inline SVG diagrams. */
+:root {
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --bg: #fbfaf7; --paper: #ffffff; --ink: #1c2230; --soft: #4a5263; --faint: #8a90a0; --rule: #e6e3dc;
+  --accent: #2b59c3;
+  /* Diagram colours. Give each a single meaning and say what it is in a key. */
+  --a: #1f7a6d; --a-bg: #e3f2ef;   /* first actor */
+  --b: #5b4bb7; --b-bg: #ecebfa;   /* second actor */
+  --ok: #2f7d3b; --fail: #c0392b; --wait: #b7791f; --line: #59606e;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); }
+main { max-width: 760px; margin: 0 auto; padding: 48px 24px 96px; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 16px; }
+h2 { font-size: clamp(23px, 3.4vw, 30px); line-height: 1.2; letter-spacing: -0.01em; margin: 72px 0 12px; }
+h3 { font-size: 19px; margin: 32px 0 8px; }
+p, li { color: var(--soft); }
+p { margin: 0 0 14px; }
+strong { color: var(--ink); }
+code { font: 0.88em var(--mono); background: #efede7; padding: 1px 5px; border-radius: 4px; color: var(--ink); }
+a { color: var(--accent); }
+.kicker { font: 600 13px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.lede { font-size: 19px; color: var(--ink); }
+.num { color: var(--faint); font-weight: 500; margin-right: 8px; }
+
+/* Contents: plain links, so they work in sandboxed viewers. */
+nav.toc { margin: 32px 0 8px; padding: 18px 22px; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; }
+nav.toc ol { margin: 0; padding-left: 22px; columns: 2 260px; column-gap: 32px; }
+nav.toc li { margin: 3px 0; break-inside: avoid; }
+nav.toc a { color: var(--ink); text-decoration: none; }
+nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+.top { font-size: 14px; display: inline-block; margin-top: 8px; }
+
+/* Figures may break out wider than the text column on large screens. */
+figure { margin: 28px 0 32px; }
+figure.wide { margin-left: calc(50% - min(50vw, 560px) + 12px); margin-right: calc(50% - min(50vw, 560px) + 12px); }
+figure .canvas { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 20px; }
+figure svg { display: block; width: 100%; height: auto; }
+figure svg text { font-family: var(--sans); }
+figcaption { font-size: 15px; color: var(--soft); margin-top: 10px; }
+figcaption b { color: var(--ink); }
+/* Wide diagrams get a separate portrait version for phones and small embedded viewers (up to 820px); nothing scrolls sideways. */
+.only-wide, .not-phone { display: block; } .only-narrow, .only-phone { display: none; }
+svg.not-phone { max-width: 760px; margin: 0 auto; }
+@media (max-width: 820px) { .only-wide { display: none; } .only-narrow { display: block; max-width: 520px; margin: 0 auto; }
+  main { padding-top: 24px; } h1 { font-size: 30px; } .lede { font-size: 17px; } }
+/* The overview is drawn about 720 wide, so it stays landscape in a 768px viewer and only phones get its portrait version. */
+@media (max-width: 560px) { main { padding: 24px 16px 72px; } figure .canvas { padding: 12px; }
+  .not-phone { display: none; } .only-phone { display: block; } }
+
+/* Notes keyed to numbered markers in the diagram. */
+ol.marks { list-style: none; padding: 0; margin: 14px 0 0; counter-reset: m; }
+ol.marks li { counter-increment: m; position: relative; padding-left: 34px; margin: 8px 0; font-size: 15.5px; }
+ol.marks li::before { content: counter(m); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 12px/22px var(--sans); text-align: center; }
+
+/* "More detail" under a figure: edge cases, extra fields and sources, closed by default. Works without scripts. */
+details.more { margin: 10px 0 0; font-size: 15px; }
+details.more summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details.more[open] { padding-bottom: 4px; }
+details.more p, details.more li { color: var(--soft); }
+
+.aside { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; margin: 20px 0; }
+
+/* Diagram classes for hand-drawn SVG. */
+.d-box { fill: var(--paper); stroke: var(--line); stroke-width: 1.5; }
+.d-a { fill: var(--a-bg); stroke: var(--a); } .d-b { fill: var(--b-bg); stroke: var(--b); }
+.d-decision { fill: #fff8e8; stroke: var(--wait); stroke-width: 1.5; }
+.d-end { fill: var(--ink); } .d-end-text { fill: #fff; font-weight: 600; }
+.d-edge { fill: none; stroke: var(--line); stroke-width: 1.6; }
+.d-edge.ok { stroke: var(--ok); } .d-edge.fail { stroke: var(--fail); stroke-dasharray: 6 4; }
+.d-t { fill: var(--ink); font-size: 15px; } .d-t-s { fill: var(--soft); font-size: 14px; }
+.d-t-b { fill: var(--ink); font-size: 15px; font-weight: 650; } .d-mono { font-family: var(--mono) !important; font-size: 14px; }
+.d-mark circle { fill: var(--ink); } .d-mark text { fill: #fff; font: 700 14px var(--sans); text-anchor: middle; }
+
+/* Reference part: lookup material after the story, visibly set apart. */
+section.reference { margin-top: 88px; padding-top: 8px; border-top: 3px double var(--rule); }
+section.reference > h2 { margin-top: 24px; }
+section.reference h3 { font-size: 18px; }
+
+footer { margin-top: 80px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--faint); }
+footer li, footer p { color: var(--faint); }
+</style>
+</head>
+<body>
+<main>
+  <header id="top">
+    <div class="kicker">Topic · Brief</div>
+    <h1>Short headline that states the answer</h1>
+    <p class="lede">One sentence: how it works in one breath.</p>
+  </header>
+
+  <figure class="wide" id="fig-overview">
+    <div class="canvas">
+      <!-- Overview diagram: the whole thing in a few steps. About 720 wide, so it stays landscape down to 560px; portrait version for phones. -->
+      <svg class="not-phone" viewBox="0 0 720 220" role="img" aria-labelledby="t1">
+        <title id="t1">Example: a request, a check, and two outcomes</title>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59606e"/></marker>
+        </defs>
+        <rect class="d-box d-a" x="10" y="70" width="170" height="70" rx="10"/>
+        <text class="d-t-b" x="95" y="100" text-anchor="middle">Sender</text>
+        <text class="d-t-s" x="95" y="122" text-anchor="middle">writes the request</text>
+        <path class="d-edge" d="M180,105 H268" marker-end="url(#arrow)"/>
+        <text class="d-t-s" x="224" y="95" text-anchor="middle">request</text>
+        <polygon class="d-decision" points="360,45 450,105 360,165 270,105"/>
+        <text class="d-t" x="360" y="101" text-anchor="middle">Allowed?</text>
+        <text class="d-t-s" x="360" y="121" text-anchor="middle">receiver checks</text>
+        <path class="d-edge ok" d="M450,105 H528" marker-end="url(#arrow)"/>
+        <text class="d-t-s" x="489" y="95" text-anchor="middle">yes</text>
+        <rect class="d-box d-b" x="530" y="70" width="180" height="70" rx="10"/>
+        <text class="d-t-b" x="620" y="100" text-anchor="middle">Receiver acts</text>
+        <text class="d-t-s" x="620" y="122" text-anchor="middle">and replies</text>
+        <path class="d-edge fail" d="M360,165 V200 H95 V142" marker-end="url(#arrow)"/>
+        <text class="d-t-s" x="230" y="192" text-anchor="middle">no: refused, sender sees the error</text>
+        <g class="d-mark"><circle cx="360" cy="30" r="11"/><text x="360" y="34">1</text></g>
+      </svg>
+      <!-- Same facts, stacked for a 390px phone. Draw at about the phone column's width so text stays its real size. -->
+      <svg class="only-phone" viewBox="0 0 340 400" role="img" aria-labelledby="t1n">
+        <title id="t1n">Example: a request, a check, and two outcomes</title>
+        <defs>
+          <marker id="arrow-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59606e"/></marker>
+        </defs>
+        <rect class="d-box d-a" x="120" y="10" width="200" height="64" rx="10"/>
+        <text class="d-t-b" x="220" y="37" text-anchor="middle">Sender</text>
+        <text class="d-t-s" x="220" y="58" text-anchor="middle">writes the request</text>
+        <path class="d-edge" d="M220,74 V118" marker-end="url(#arrow-n)"/>
+        <text class="d-t-s" x="230" y="101">request</text>
+        <polygon class="d-decision" points="220,120 310,180 220,240 130,180"/>
+        <text class="d-t" x="220" y="176" text-anchor="middle">Allowed?</text>
+        <text class="d-t-s" x="220" y="196" text-anchor="middle">receiver checks</text>
+        <path class="d-edge ok" d="M220,240 V318" marker-end="url(#arrow-n)"/>
+        <text class="d-t-s" x="230" y="284">yes</text>
+        <rect class="d-box d-b" x="120" y="320" width="200" height="64" rx="10"/>
+        <text class="d-t-b" x="220" y="347" text-anchor="middle">Receiver acts</text>
+        <text class="d-t-s" x="220" y="368" text-anchor="middle">and replies</text>
+        <path class="d-edge fail" d="M130,180 H24 V42 H118" marker-end="url(#arrow-n)"/>
+        <text class="d-t-s" x="8" y="204">no: refused,</text>
+        <text class="d-t-s" x="8" y="221">sender sees</text>
+        <text class="d-t-s" x="8" y="238">the error</text>
+        <g class="d-mark"><circle cx="322" cy="134" r="11"/><text x="322" y="138">1</text></g>
+      </svg>
+    </div>
+    <figcaption><b>Figure 1.</b> One sentence on what to look at.</figcaption>
+    <ol class="marks"><li>Note tied to marker 1 on the diagram: what a newcomer needs, mostly why.</li></ol>
+    <details class="more"><summary>More detail</summary>
+      <p>Edge cases, rarer options and the sources for this figure (<code>path/to/file:line</code>).</p>
+    </details>
+  </figure>
+
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#s1">First question the reader asks</a></li>
+      <li><a href="#ref">Reference</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="num">1</span>First question the reader asks</h2>
+    <p>Short lead-in. Explain any new idea in plain words before the diagram relies on it.</p>
+    <!-- figure here -->
+    <a class="top" href="#top">↑ Contents</a>
+  </section>
+
+  <section class="reference" id="ref">
+    <h2><span class="num">R</span>Reference</h2>
+    <p>Lookup material after the story: full field lists, formats, every option, state machines. Still drawn as diagrams.</p>
+  </section>
+
+  <footer>
+    <p><b>Sources.</b></p>
+    <ol><li><code>path/to/file:line</code>: what it shows.</li></ol>
+  </footer>
+</main>
+</body>
+</html>

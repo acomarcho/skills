@@ -1,4 +1,4 @@
 interface:
   display_name: "Visualizer"
-  short_description: "Visual-first pages for deciding, learning or brainstorming"
-  default_prompt: "Use $visualizer to turn this into a visual-first page where visuals carry the ideas and text is only detail."
+  short_description: "One designed HTML brief with real SVG diagrams"
+  default_prompt: "Use $visualizer to explain this in one self-contained HTML brief, with detailed SVG or diagram-language diagrams woven through the story."
