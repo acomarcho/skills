@@ -18,6 +18,11 @@
       "skills": ["kickoff", "acowork", "logbook", "fresh-reviewer-loop", "holistically-fix", "custom-pr-review", "explore-options", "unslopify-simplify", "pr-digest"]
     },
     {
+      "title": "Animation",
+      "description": "Skills for directing and reviewing animation.",
+      "skills": ["3d-directing"]
+    },
+    {
       "title": "File transfer",
       "description": "Skills for moving files between machines or handing out a download link.",
       "skills": ["send-files", "share-files"]

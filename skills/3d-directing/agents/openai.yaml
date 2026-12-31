@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Directing"
+  short_description: "Direct and review 3D character animation shot by shot"
+  default_prompt: "Use $3d-directing to review this 3D animation and suggest fixes for each shot."
