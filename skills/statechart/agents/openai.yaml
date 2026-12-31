@@ -1,0 +1,4 @@
+interface:
+  display_name: "Statechart"
+  short_description: "Checked state diagram of how a system behaves"
+  default_prompt: "Use $statechart to model how this system moves between states, check it, and draw it as Mermaid."

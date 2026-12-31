@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flowchart"
+  short_description: "Complete, checked flowchart of a process's choices"
+  default_prompt: "Use $flowchart to show every choice and outcome of this process as a checked Mermaid flowchart."

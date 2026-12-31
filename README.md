@@ -16,6 +16,14 @@ Iterates plans or implementations through fresh reviewer subagents until blocker
 
 Ultra-compressed terse-response mode that cuts token usage while keeping full technical accuracy.
 
+### statechart
+
+Checks a TLA+ model or a Lean 4 proof and draws it as a Mermaid state diagram, showing how a system moves between states and the shortest path to any bug. Copied from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/statechart) (MIT, by Lauren Tan).
+
+### flowchart
+
+Draws every choice and ending of a process as a Mermaid flowchart, and checks that no branch in the code was left out.
+
 ## Local Validation
 
 List skills from this repository:
